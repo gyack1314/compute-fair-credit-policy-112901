@@ -1,0 +1,8 @@
+group root limit 8
+group green : root guaranteed 3 limit 5
+group lab : root guaranteed 2 limit 5
+group lab.a : lab limit 4
+group lab.b : lab limit 4
+borrow lab from green max 2 repay 3 slices
+compensate interrupted once per logicalWork
+require freeze when job.rigid

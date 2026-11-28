@@ -1,0 +1,94 @@
+{
+  "pools": {
+    "near": {
+      "unitsPerSlice": 2,
+      "supports": [
+        "low-latency",
+        "standard"
+      ]
+    },
+    "far": {
+      "unitsPerSlice": 1,
+      "supports": [
+        "standard"
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": "A",
+      "group": "lab.a",
+      "logicalWork": "W",
+      "units": 3,
+      "flex": true
+    },
+    {
+      "id": "B",
+      "group": "lab.b",
+      "logicalWork": "X",
+      "units": 4,
+      "flex": true
+    },
+    {
+      "id": "G",
+      "group": "green",
+      "logicalWork": "G1",
+      "units": 3,
+      "flex": false,
+      "requires": "low-latency"
+    }
+  ],
+  "events": [
+    [
+      "start",
+      "A",
+      "near"
+    ],
+    [
+      "borrow",
+      "lab",
+      "green",
+      2
+    ],
+    [
+      "arrive",
+      "B"
+    ],
+    [
+      "arrive",
+      "G"
+    ],
+    [
+      "requestMove",
+      "A",
+      "far"
+    ],
+    [
+      "resume",
+      "W",
+      "far"
+    ],
+    [
+      "release",
+      "A",
+      "near"
+    ],
+    [
+      "resume",
+      "W",
+      "far"
+    ],
+    [
+      "query",
+      "lab"
+    ],
+    [
+      "advance",
+      3
+    ]
+  ],
+  "capacities": {
+    "near": 6,
+    "far": 4
+  }
+}
